@@ -1,42 +1,83 @@
-# Project: Dockerize python flask application
-
-This project helps us understand and know how to dockerize an application (python flask in this case)
+# Dockerized Python Flask Application
 
 ## Overview
 
-### Introduction
+This project demonstrates how to containerize a Python Flask application using Docker. The application is packaged into a Docker image and can be deployed consistently across different environments.
 
-- Tech stack: `python`, `docker`, `flask`
-- To get basic concept of these tools, you could visit: [**devops-basic**](https://github.com/tungbq/devops-basic) repository
+## Tech Stack
 
-### Prerequisite
+* Python
+* Flask
+* Docker
+* Shell Scripting
 
-- You have docker installed on your machine
-- Basic knowledge about docker
+## Prerequisites
 
-## 1-Install docker
+* Docker installed on your system
+* Basic understanding of Docker commands
 
-- See: [how-to-install-docker](https://github.com/tungbq/devops-basic/tree/main/topics/docker#how-to-install-docker)
+## Build Docker Image
 
-## 2-Build the docker image
+```bash
+docker build -t flaskapp:v1 .
+```
 
-- Run `docker build -t my-flask-app .`
+## Run Docker Container
 
-## 3-Run the Docker container based on the image
+```bash
+docker run -d --name flask-container -p 5000:5000 flaskapp:v1
+```
 
-- Run `docker run -p 5000:5000 my-flask-app`
+## Verify Application
 
-## 4-Verify the result
+Open your browser and visit:
 
-- `curl localhost:5000`
-- Or open http://localhost:5000/ in your browser
+```text
+http://localhost:5000
+```
 
-## 5-Bonus
+Or run:
 
-All in one script could be found at [demo_project.sh](./demo_project.sh)
+```bash
+curl localhost:5000
+```
 
-## Related link
+Expected Output:
 
-- https://pypi.org/project/Flask/
-- https://www.docker.com/
-- https://github.com/tungbq/devops-basic/blob/main/topics/docker/README.md
+```text
+Hello from Flask inside Docker!
+```
+
+## Automation Script
+
+Run the application using the provided shell script:
+
+```bash
+chmod +x run.sh
+./run.sh
+```
+
+## Project Structure
+
+```text
+├── app.py
+├── requirement.txt
+├── Dockerfile
+├── flaskScript.sh
+└── README.md
+```
+
+## Reference
+
+This project was developed for learning Docker using the following reference repository:
+
+https://github.com/DevOpsInstituteMumbai-wq/Dockerize-python-flask-application
+
+## Learning Outcomes
+
+* Docker image creation
+* Container management
+* Port mapping
+* Dockerfile best practices
+* Shell scripting automation
+* Application deployment using Docker
